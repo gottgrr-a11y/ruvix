@@ -12,7 +12,7 @@ ssl._create_default_https_context = ssl._create_unverified_context
 TOKEN = "9113765263:AAGwpa8cTaRleDi9ZHS6WAHwJs8Vyz3GMT0"
 HOST = "api" + chr(46) + "telegram" + chr(46) + "org"
 URL = "https://" + "api.telegram.org/" + "b" + "o" + "t" + TOKEN + "/"
-WEBAPP_URL = "https://" + "de712dd0f7a183.app.lhr.life?v=6"
+WEBAPP_URL = "https://" + "ruvix-fhzo" + chr(46) + "onrender" + chr(46) + "com"
 
 def load_json(fn, default):
     try:
