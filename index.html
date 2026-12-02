@@ -192,13 +192,18 @@
       btn.innerText = "Оплатить звездами";
       if (d.link) {
         closeTopup();
-        window.Telegram.WebApp.openInvoice(d.link, s => { if (s === "paid") { syncBalance(); playWin(); } });
+        const wa = window.Telegram && window.Telegram.WebApp;
+        if (wa && wa.openInvoice) {
+          wa.openInvoice(d.link, s => { if (s === "paid") { syncBalance(); playWin(); } });
+        } else {
+          window.location.href = d.link;
+        }
       } else {
-        alert("Ответ сервера: " + JSON.stringify(d));
+        alert("Ошибка: " + (d.err || "попробуй ещё раз"));
       }
     } catch (e) {
       btn.innerText = "Оплатить звездами";
-      alert("Нет связи с сервером: " + e);
+      alert("Ошибка сети: " + e);
     }
   }
 
